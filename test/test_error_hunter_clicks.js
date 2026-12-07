@@ -5,9 +5,9 @@ const app = loadApp();
 const g = app.globals;
 
 console.log('Testing interactive clicks across Error Hunter...');
-assert.ok(g.ERROR_HUNTER_DATA && g.ERROR_HUNTER_DATA.length === 16, 'Must have 16 exercises');
+assert.ok(g.ERROR_HUNTER_DATA && g.ERROR_HUNTER_DATA.length >= 16, 'Must have >= 16 exercises');
 
-for (let i = 0; i < 16; i++) {
+for (let i = 0; i < g.ERROR_HUNTER_DATA.length; i++) {
   g.renderErrorHunter();
   const ex = g.ERROR_HUNTER_DATA[i];
 

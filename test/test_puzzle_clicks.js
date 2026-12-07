@@ -5,9 +5,9 @@ const app = loadApp();
 const g = app.globals;
 
 console.log('Testing interactive clicks across V2 Satzklammer (PUZZLES_DATA)...');
-assert.ok(g.PUZZLES_DATA && g.PUZZLES_DATA.length === 20, 'Must have 20 puzzles');
+assert.ok(g.PUZZLES_DATA && g.PUZZLES_DATA.length >= 20, 'Must have >= 20 puzzles');
 
-for (let i = 0; i < 20; i++) {
+for (let i = 0; i < g.PUZZLES_DATA.length; i++) {
   g.renderPuzzle();
   const p = g.PUZZLES_DATA[i];
 

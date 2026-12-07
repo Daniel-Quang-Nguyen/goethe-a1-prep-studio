@@ -21,7 +21,7 @@ let errors = [];
 // Check A: Verify all 210 QUIZ_DATA explanations
 // -----------------------------------------------------------------
 console.log('\n[1/3] Verifying QUIZ_DATA explanations (210 items)...');
-assert.strictEqual(g.QUIZ_DATA.length, 210, `Expected 210 questions in QUIZ_DATA, found ${g.QUIZ_DATA.length}`);
+assert.ok(g.QUIZ_DATA.length >= 210, `Expected >= 210 questions in QUIZ_DATA, found ${g.QUIZ_DATA.length}`);
 
 const requiredPatterns = [
   { name: 'Full Sentence & Translation', regex: /(?:Full Sentence|Vollständiger Satz|Sentence:?|Kennenlernen:?|Beim\s|Im\s|Am\s|In\s|Auf\s|Der\s|Die\s|Das\s|Nein,|Ja,)/i },

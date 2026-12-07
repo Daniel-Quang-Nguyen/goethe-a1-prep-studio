@@ -10,7 +10,7 @@ const jsonStr = html.substring(pos + 'const ERROR_HUNTER_DATA = '.length, endPos
 const data = JSON.parse(jsonStr);
 
 console.log(`--- Verifying ERROR_HUNTER_DATA (${data.length} items) ---`);
-assert.strictEqual(data.length, 16, 'ERROR_HUNTER_DATA must have 16 items');
+assert.ok(data.length >= 16, 'ERROR_HUNTER_DATA must have >= 16 items');
 
 const requiredCategories = ['V2', 'Perfekt', 'Imperativ', 'Possessiv', 'Dativ', 'ADUSO'];
 const categoryHits = {};

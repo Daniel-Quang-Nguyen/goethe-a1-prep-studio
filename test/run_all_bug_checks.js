@@ -27,7 +27,8 @@ const testSuites = [
   { name: 'Scoring Integrity, Spaced Review & Module Interconnection Audit', file: 'test_scoring_and_spaced_review_integration.js' },
   { name: 'Comprehensive Score Counters, Telemetry & Leitner Progression Audit', file: 'test_all_score_counters.js' },
   { name: 'Edition 3.0 Cockpit, XP Ranks, Express, Scenes, Quests, Dictation, Blitz & Print Sheet', file: 'test_v3_features.js' },
-  { name: 'Universal Checkpoints, Resume Progression & Reset Engine', file: 'test_checkpoints_system.js' }
+  { name: 'Universal Checkpoints, Resume Progression & Reset Engine', file: 'test_checkpoints_system.js' },
+  { name: 'Grammar Lab Progress Advancement & Checkpoint Resume', file: 'test_grammar_progress_resume.js' }
 ];
 
 console.log('===============================================================');

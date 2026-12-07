@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+  <!--
+    Tasteskill Deal:
+      kind: software (trade: saas)
+      palette: white-mint-tiles (light default, dark counterpart in tokens.css)
+      type: gabarito (Gabarito / Figtree + DM Mono)
+      effects: gradient-mesh (Home), fluted-glass (Grammar), painterly-landscape (Vocab), grain-gradient (Exam), silk-folds (Review)
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Goethe-Zertifikat A1: Start Deutsch 1 interactive study workbench with grammar labs, 9 vocabulary modules, 250 everyday sayings, 4-skill mock exam hub, and Leitner spaced repetition.">
+  <title>Goethe A1 Studio — Start Deutsch 1 Interactive Workbench</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23232323'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='14' fill='%23ffffff'%3EA1%3C/text%3E%3Ccircle cx='26' cy='26' r='4' fill='%23a1ffcb'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&family=Figtree:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      document.documentElement.classList.add('m-enter');
+      setTimeout(function () { document.documentElement.classList.add('m-enter-done'); }, 700);
+      try {
+        var v4 = localStorage.getItem('goethe_v4_theme');
+        var legacy = localStorage.getItem('goethe_a1_theme');
+        var theme = v4 || legacy || 'light';
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', '#131514');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/taste/motion/motion.css">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/shell.css">
+  <link rel="stylesheet" href="src/styles/studios.css">
+</head>
+<body>
+  <a class="skip-link" href="#studioStage">Skip to content</a>
+
+  <div class="app-shell">
+    <aside id="studioRail" class="studio-rail" aria-label="Studio navigation"></aside>
+
+    <div class="studio-main-wrap">
+      <header id="mobileTopBar" class="mobile-topbar"></header>
+      <main id="studioStage" class="studio-stage" tabindex="-1">
+        <noscript>
+          <div class="card panel">
+            <h2>JavaScript required</h2>
+            <p class="text-muted">Enable JavaScript and serve this folder via <code>npm start</code> to launch Goethe A1 Studio.</p>
+          </div>
+        </noscript>
+      </main>
+    </div>
+  </div>
+
+  <nav id="mobileDock" class="mobile-dock" aria-label="Mobile navigation"></nav>
+  <button id="zenExitBtn" type="button" class="btn btn--secondary btn--sm zen-exit-fab">Exit Zen (Z)</button>
+  <aside id="umlautDock" class="umlaut-dock" aria-label="German umlaut input helper"></aside>
+  <div id="audioPill" class="audio-pill" role="region" aria-label="Active audio playback"></div>
+  <div id="cmdPaletteRoot"></div>
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-stack" aria-live="polite"></div>
+  <div id="printRoot" aria-hidden="true"></div>
+  <div id="ariaLive" class="sr-only" role="status" aria-live="polite"></div>
+
+  <script>
+    if (window.location && window.location.protocol === 'file:') {
+      var st = document.getElementById('studioStage');
+      if (st) {
+        st.innerHTML = '<div class="card panel stack-md"><h2>Local server required for ES Modules</h2><p class="text-secondary">Because <code>studio.html</code> uses native ES modules and lazy-loaded JSON datasets, open it through <code>npm start</code> at <strong>http://localhost:3000/studio.html</strong> (or use <code>index.html</code> for offline <code>file:///</code> mode).</p></div>';
+      }
+    }
+  </script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

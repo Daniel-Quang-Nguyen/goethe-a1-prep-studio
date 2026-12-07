@@ -5,7 +5,7 @@ const app = loadApp();
 const g = app.globals;
 
 console.log('=== Checking Error Hunter English sentence translations ===');
-assert.ok(g.ERROR_HUNTER_DATA && g.ERROR_HUNTER_DATA.length === 16, 'Must have 16 exercises');
+assert.ok(g.ERROR_HUNTER_DATA && g.ERROR_HUNTER_DATA.length >= 16, 'Must have >= 16 exercises');
 
 let missingCount = 0;
 g.ERROR_HUNTER_DATA.forEach((ex, idx) => {
